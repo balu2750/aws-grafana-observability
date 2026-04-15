@@ -1,0 +1,26 @@
+name: Deploy Observability
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - uses: hashicorp/setup-terraform@v3
+
+      - uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-region: ap-south-1
+          role-to-assume: ${{ secrets.AWS_ROLE }}
+
+      - run: terraform init
+        working-directory: terraform
+
+      - run: terraform apply -auto-approve
+        working-directory: terraform
