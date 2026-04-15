@@ -1,0 +1,11 @@
+{
+  "title": "High CPU Alert",
+  "condition": "A > 80",
+  "data": [
+    {
+      "refId": "A",
+      "queryType": "CloudWatch",
+      "metricName": "CPUUtilization"
+    }
+  ]
+}

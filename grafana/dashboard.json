@@ -1,0 +1,21 @@
+{
+  "dashboard": {
+    "title": "EC2 Monitoring",
+    "panels": [
+      {
+        "type": "timeseries",
+        "title": "CPU Usage",
+        "targets": [
+          {
+            "namespace": "AWS/EC2",
+            "metricName": "CPUUtilization",
+            "dimensions": {
+              "InstanceId": "i-1234567890"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "overwrite": true
+}
